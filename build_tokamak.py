@@ -14,7 +14,7 @@ P_FUSION = 140e6                            # watts
 S = P_FUSION / (17.6e6 * 1.602e-19)         # neutrons per second
 E_D = 90.0                                  # tungsten displacement threshold (eV)
 
-def make_materials():
+def make_materials(li6=None):
     w = openmc.Material(name="tungsten")
     w.add_element("W", 1.0)
     w.set_density("g/cm3", 19.3)
@@ -23,7 +23,10 @@ def make_materials():
         steel.add_element(el, frac, percent_type="wo")
     steel.set_density("g/cm3", 8.0)
     flibe = openmc.Material(name="flibe")   # molten salt Li2BeF4: breeds tritium from lithium
-    flibe.add_elements_from_formula("Li2BeF4")
+    if li6 is None:
+        flibe.add_elements_from_formula("Li2BeF4")
+    else:
+        flibe.add_elements_from_formula("Li2BeF4", enrichment=li6, enrichment_target="Li6", enrichment_type="ao")
     flibe.set_density("g/cm3", 1.94)
     water = openmc.Material(name="water")
     water.add_elements_from_formula("H2O")
@@ -36,8 +39,8 @@ def shell_volume(e1, e2):
     # volume between two oval donuts grown out by e1 and e2 cm
     return 2 * math.pi**2 * R0 * ((a * kappa + e2) * (a + e2) - (a * kappa + e1) * (a + e1))
 
-def build_model(particles=20000, batches=10):
-    mats = make_materials()
+def build_model(particles=20000, batches=10, li6=None):
+    mats = make_materials(li6)
     surfaces = [openmc.ZTorus(a=R0, b=a * kappa, c=a)]   # plasma edge
     extra, edges = 0.0, [0.0]
     for name, t, key in LAYERS:
