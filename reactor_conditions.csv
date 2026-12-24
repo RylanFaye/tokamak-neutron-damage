@@ -1,0 +1,9 @@
+quantity,value,unit
+fusion_power,140000000.0,W
+w_dpa_rate,1.0509522484089717e-07,dpa/s
+w_dpa_per_year,3.3168052959787144,dpa per full-power year
+w_he_per_year,2.98993529829817,appm per full-power year
+w_h_per_year,8.882738034102415,appm per full-power year
+w_he_per_dpa,0.9014503510119088,appm/dpa
+w_neutron_flux,932168540647955.9,n/cm^2/s
+w_fast_fraction,0.6106274510621685,share of flux above 0.1 MeV
