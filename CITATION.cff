@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Neutron damage, transmutation and tritium breeding in a SPARC-size tokamak wall: OpenMC simulations"
+authors:
+  - family-names: Faye
+    given-names: Rylan
+    affiliation: "University of Tennessee, Knoxville"
+version: 1.0.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/RylanFaye/tokamak-neutron-damage"
+keywords:
+  - tungsten
+  - tokamak
+  - neutron damage
+  - transmutation
+  - tritium breeding
+  - fusion materials
+  - OpenMC
+abstract: >-
+  OpenMC simulations of what 14.1 MeV fusion neutrons do to the tungsten armor
+  of a SPARC-size tokamak run like a power plant at 140 MW of fusion power. With
+  TENDL-2019 data for tungsten, the 1 cm armor gets about 4.7 dpa per full-power
+  year on average, from 4.0 at the top and bottom to 5.2 at the midplane. An
+  earlier version used ENDF/B-VIII.0 tungsten data and gave 3.3 dpa per year.
+  The study also covers transmutation, helium and hydrogen production, and
+  tritium breeding in a 50 cm FLiBe blanket. This is a simplified model made for
+  learning and comparison, not a design of the SPARC machine.
